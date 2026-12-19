@@ -1,5 +1,10 @@
 # Login Style
 
+## 2026.12.19
+
+- **The package no longer touches system folders.** Earlier releases also stored entries for `/usr`, `/usr/local`, `/usr/local/emhttp` and `/usr/local/emhttp/plugins`, owned by the build machine's user, so installing one changed who owns those folders on the server. The package now holds only the plugin's own folder, owned by root, and the build refuses to produce one that holds anything else. If an earlier version changed them on your server they stay that way until the next reboot, or run `chown root:root /usr /usr/local /usr/local/emhttp /usr/local/emhttp/plugins` once.
+- The note about image problems moved from `/tmp/unraid-login-style.notes` to `/var/run/unraid-login-style.notes`, so a local user can no longer plant a link there and have a root save follow it.
+
 ## 2026.10.21b
 
 First version.
