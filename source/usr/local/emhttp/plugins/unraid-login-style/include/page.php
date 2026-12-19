@@ -7,7 +7,7 @@ $csrf  = $GLOBALS['var']['csrf_token'] ?? '';
 $ver   = trim((string)@file_get_contents(ls_plugin_dir() . '/VERSION')) ?: 'dev';
 $state = trim((string)@shell_exec('php -q ' . escapeshellarg(ls_plugin_dir() . '/scripts/apply') . ' status 2>&1'));
 $flash = $_GET['ls'] ?? '';
-$notes = is_file('/tmp/unraid-login-style.notes') ? array_filter(explode("\n", (string)file_get_contents('/tmp/unraid-login-style.notes'))) : [];
+$notes = is_file('/var/run/unraid-login-style.notes') ? array_filter(explode("\n", (string)file_get_contents('/var/run/unraid-login-style.notes'))) : [];
 $e = fn($s) => htmlspecialchars((string)$s, ENT_QUOTES);
 
 $base = 'body{margin:0;font:14px clear-sans,sans-serif;background:#1c1b1b;color:#fff}'
